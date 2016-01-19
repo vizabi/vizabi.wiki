@@ -10,12 +10,14 @@ query.select = ['year', 'geo', 'population'];
 ## query.where
 An object which specifies what rows should be in the result. Specifies logic of what column-values a row should have to be included. 
 
-IS-operator (`WHERE geo = 'swe'`) 
+### IS-operator 
+SQL: `WHERE geo = 'swe'`) 
 ```
 query.where = { geo: swe }
 ```
 
-OR-operator (`WHERE geo.is.country = true OR geo = 'eur'`) 
+### OR-operator  
+SQL: (`WHERE geo.is.country = true OR geo = 'eur'`) 
 ```
 query.where = { 
   or: {
@@ -25,7 +27,8 @@ query.where = {
 }
 ```
 
-AND-operator (`WHERE geo.is.country = true AND geo.is.city = false`) 
+### AND-operator  
+SQL: (`WHERE geo.is.country = true AND geo.is.city = false`) 
 ```
 query.where = { 
   and: {
@@ -34,8 +37,15 @@ query.where = {
   } 
 }
 ```
+Possibly, we can have the shorthand that an operator-less query is interpreted as AND. This makes the above and below equivalent.
+```
+query.where = { 
+  geo.is.city: true
+  geo.is.country: false
+}
+```
 
-IN-operator (`WHERE geo IN ['swe', 'usa', 'rus']`) 
+### IN-operator (`WHERE geo IN ['swe', 'usa', 'rus']`) 
 ```
 query.where = { 
   geo: ['swe', 'usa', 'rus'] 
@@ -45,7 +55,8 @@ query.where = {
 }
 ```
 
-BETWEEN operator (`WHERE time BETWEEN 1900 AND 2000`) 
+### BETWEEN operator 
+SQL: (`WHERE time BETWEEN 1900 AND 2000`) 
 A second array within an IN operator
 ```
 query.where = { 
@@ -56,7 +67,7 @@ query.where = {
 }
 ```
 
-NOT operator (`WHERE NOT geo = 'swe'`) 
+NOT operator  
 can be wrapped around any other clause
 ```
 query.where = { 
@@ -65,6 +76,7 @@ query.where = {
   }
 }
 ```
+
 ## query.order_by
 
 
