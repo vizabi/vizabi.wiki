@@ -12,6 +12,7 @@ An object which specifies what rows should be in the result. Specifies logic of 
 
 ### IS-operator 
 SQL: `WHERE geo = 'swe'`
+
 Vizabi:
 ```
 query.where = { geo: 'swe' }
@@ -19,6 +20,7 @@ query.where = { geo: 'swe' }
 
 ### OR-operator  
 SQL: `WHERE geo.is.country = true OR geo = 'eur'` 
+
 Vizabi:
 ```
 query.where = { 
@@ -31,6 +33,7 @@ query.where = {
 
 ### AND-operator  
 SQL: `WHERE geo.is.country = true AND geo.is.city = false`
+
 Vizabi:
 ```
 query.where = { 
@@ -50,6 +53,7 @@ query.where = {
 
 ### IN-operator 
 SQL: `WHERE geo IN ['swe', 'usa', 'rus']` 
+
 Vizabi:
 ```
 query.where = { 
@@ -62,6 +66,7 @@ query.where = {
 
 ### BETWEEN operator 
 SQL: `WHERE time BETWEEN 1900 AND 2000` 
+
 Vizabi:
 A second array within an IN operator
 ```
