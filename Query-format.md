@@ -12,12 +12,14 @@ An object which specifies what rows should be in the result. Specifies logic of 
 
 #### IS-operator 
 SQL: `WHERE geo = 'swe'`
+Vizabi:
 ```
 query.where = { geo: swe }
 ```
 
 ### OR-operator  
 SQL: `WHERE geo.is.country = true OR geo = 'eur'` 
+Vizabi:
 ```
 query.where = { 
   or: {
@@ -29,6 +31,7 @@ query.where = {
 
 ### AND-operator  
 SQL: `WHERE geo.is.country = true AND geo.is.city = false`
+Vizabi:
 ```
 query.where = { 
   and: {
@@ -45,7 +48,9 @@ query.where = {
 }
 ```
 
-### IN-operator `WHERE geo IN ['swe', 'usa', 'rus']` 
+### IN-operator 
+SQL: `WHERE geo IN ['swe', 'usa', 'rus']` 
+Vizabi:
 ```
 query.where = { 
   geo: ['swe', 'usa', 'rus'] 
@@ -57,6 +62,7 @@ query.where = {
 
 ### BETWEEN operator 
 SQL: `WHERE time BETWEEN 1900 AND 2000` 
+Vizabi:
 A second array within an IN operator
 ```
 query.where = { 
@@ -96,4 +102,8 @@ Valid:   query.select = ['geo', 'geo.name', 'geo.lat'];
 ```
 
 ## query.where
-Query.where specifies the filters applied to the dimensions.
+Query.where specifies the filters applied to the dimensions. Filters cannot be applied to measures (yet?)
+```
+Invalid: query.where = { population: [[2000,400000]] };
+Valid:   query.where = { time: [[1800,2000]] };
+```
