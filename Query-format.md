@@ -10,14 +10,14 @@ query.select = ['year', 'geo', 'population'];
 ## query.where
 An object which specifies what rows should be in the result. Specifies logic of what column-values a row should have to be included. 
 
-### IS-operator 
-SQL: `WHERE geo = 'swe'`) 
+#### IS-operator 
+SQL: `WHERE geo = 'swe'`
 ```
 query.where = { geo: swe }
 ```
 
 ### OR-operator  
-SQL: (`WHERE geo.is.country = true OR geo = 'eur'`) 
+SQL: `WHERE geo.is.country = true OR geo = 'eur'` 
 ```
 query.where = { 
   or: {
@@ -28,7 +28,7 @@ query.where = {
 ```
 
 ### AND-operator  
-SQL: (`WHERE geo.is.country = true AND geo.is.city = false`) 
+SQL: `WHERE geo.is.country = true AND geo.is.city = false`
 ```
 query.where = { 
   and: {
@@ -45,7 +45,7 @@ query.where = {
 }
 ```
 
-### IN-operator (`WHERE geo IN ['swe', 'usa', 'rus']`) 
+### IN-operator `WHERE geo IN ['swe', 'usa', 'rus']` 
 ```
 query.where = { 
   geo: ['swe', 'usa', 'rus'] 
@@ -56,7 +56,7 @@ query.where = {
 ```
 
 ### BETWEEN operator 
-SQL: (`WHERE time BETWEEN 1900 AND 2000`) 
+SQL: `WHERE time BETWEEN 1900 AND 2000` 
 A second array within an IN operator
 ```
 query.where = { 
