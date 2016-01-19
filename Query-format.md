@@ -10,7 +10,7 @@ query.select = ['year', 'geo', 'population'];
 ## query.where
 An object which specifies what rows should be in the result. Specifies logic of what column-values a row should have to be included. 
 
-#### IS-operator 
+### IS-operator 
 SQL: `WHERE geo = 'swe'`
 Vizabi:
 ```
