@@ -14,7 +14,7 @@ An object which specifies what rows should be in the result. Specifies logic of 
 SQL: `WHERE geo = 'swe'`
 Vizabi:
 ```
-query.where = { geo: swe }
+query.where = { geo: 'swe' }
 ```
 
 ### OR-operator  
