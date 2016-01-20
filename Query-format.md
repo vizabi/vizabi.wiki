@@ -8,7 +8,7 @@ An array with every concept for which a column is expected in the result.
 query.select = ['year', 'geo', 'population'];
 ```
 ## query.where
-An object which specifies what rows should be in the result. Specifies logic of what column-values a row should have to be included. 
+An object which specifies what rows should be in the result. Specifies logic of what column-values a row should have to be included. Not all operators are or have to be supported yet. This definition is just the basis for future reference.
 
 ### IS-operator 
 SQL: `WHERE geo = 'swe'`
@@ -43,7 +43,7 @@ query.where = {
   } 
 }
 ```
-Possibly, we can have the shorthand that an operator-less query is interpreted as AND. This makes the above and below equivalent.
+Possibly, we can have the shorthand that the first level of a query is interpreted as an AND, like it is now. This makes the above and below equivalent.
 ```
 query.where = { 
   geo.is.city: true
@@ -60,25 +60,25 @@ query.where = {
   geo: ['swe', 'usa', 'rus'] 
 }
 query.where = { 
-  time: ['2015', '2018', '2020'] 
+  time_interval: ['2015', '2018', '2020'] 
 }
 ```
 
 ### BETWEEN operator 
-SQL: `WHERE time BETWEEN 1900 AND 2000` 
+SQL: `WHERE time_interval BETWEEN 1900 AND 2000` 
 
 Vizabi:
 A second array within an IN operator
 ```
 query.where = { 
-  time: [[1900,2000]] 
+  time_interval: [[1900,2000]] 
 }
 query.where = { 
-  time: [1850, [1900,2000], 2015] 
+  time_interval: [1850, [1900,2000], 2015] 
 }
 ```
 
-NOT operator  
+### NOT operator  
 can be wrapped around any other clause
 ```
 query.where = { 
@@ -93,16 +93,16 @@ query.where = {
 
 ## query.group_by
 
-# Waffle server and DDF queries
-These are specific requirements for the Waffle Server Reader and DDF Reader.
+# Query requirements for DDF
+These are specific requirements for the Waffle Server Reader and DDF Reader but some are applied to all queries in Vizabi.
 
 ## query.select
 
-A query cannot select both measures over time and dimension properties. This is to normalize the response and thus minimize its size. The size is smaller then because properties don't change over time and this way they are not repeated for every time_interval value.
+A query cannot select both measures and dimension properties. This is to normalize the response and thus minimize its size. The size is smaller then because properties don't change over time and this way they are not repeated for every time_interval value.
 
 ```
-Invalid: query.select = ['time', 'geo', 'geo.name', 'population'];
-Valid:   query.select = ['time', 'geo', 'population'];
+Invalid: query.select = ['time_interval', 'geo', 'geo.name', 'population'];
+Valid:   query.select = ['time_interval', 'geo', 'population'];
 Valid:   query.select = ['geo', 'geo.name', 'geo.lat'];
 ```
 
@@ -110,5 +110,10 @@ Valid:   query.select = ['geo', 'geo.name', 'geo.lat'];
 Query.where specifies the filters applied to the dimensions. Filters cannot be applied to measures (yet?)
 ```
 Invalid: query.where = { population: [[2000,400000]] };
-Valid:   query.where = { time: [[1800,2000]] };
+Valid:   query.where = { time_interval: [[1800,2000]] };
 ```
+
+### Subdimensions
+To filter entities of a certain dimension that only belong to a certain subdimension, use the `dimension.is.subdimension: boolean` construct. The old syntax `dimension.cat/subdim = [subdimension1,subdimension2]` is deprecated and should be replaced.
+
+More about query.where time_interval: https://gist.github.com/korel-san/f45894e0685c5c28807b
