@@ -85,7 +85,7 @@ or just
 ```sh
 gulp
 ```
-With this, Gulp will automatically start a local server and open the example pages in your browser at [http://localhost:8080/](http://localhost:9000/). You can see the list of data visualization examples.
+Open the example pages in your browser at [http://localhost:9000/preview/](http://localhost:9000/preview/), and you should be able to see the list of vizabi examples.
 
 In order to build the project, type the following:
 ```sh
