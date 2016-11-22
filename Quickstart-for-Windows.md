@@ -34,7 +34,7 @@ Go to Vizabi directory, where you have cloned it earlier, and run the following 
 npm install
 ```
 
-*Note:* You may need to run ```npm install```.  
+*Note:* You may need admin rights (restart command prompt as an administrator).  
 
 ####Running and Developing
 We use webpack to build Vizabi. You can run Vizabi for Development ```npm start``` or Production ```npm run build:prod```.
