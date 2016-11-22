@@ -1,17 +1,15 @@
-*Note*: This guide explains how you set up your environment to *develop* Vizabi. If you just want to use Vizabi, skip this chapter and [move on](http://vizabi.org/docs/)  
-
-*Note*: You can watch the screencast on [How to Get Started with Vizabi](http://vimeo.com/107568568) (performed on Linux).  
+*Note*: This guide explains how you set up your environment to *develop* Vizabi. If you just want to use Vizabi, skip this chapter and [move on](http://vizabi.org/docs/)
 
 
 ####Cloning
 In order to run vizabi locally, clone it:
 
 ```sh
-git clone https://github.com/Gapminder/vizabi
+git clone https://github.com/vizabi/vizabi
 cd vizabi
 ```
 
-You can alternatively install GitHub client [for Windows](https://windows.github.com/) or [for Mac](https://mac.github.com/). Then return to [Vizabi page on Github](https://github.com/Gapminder/vizabi/) and press `Clone in desktop` button to the left. The installed GitHub client should ask you where to put the files and then automatically proceed with cloning:  
+You can alternatively install GitHub client [for Windows](https://windows.github.com/) or [for Mac](https://mac.github.com/). Then return to [Vizabi page on Github](https://github.com/vizabi/vizabi) and press `Clone in desktop` button to the left. The installed GitHub client should ask you where to put the files and then automatically proceed with cloning:  
 
 <img src="http://angieskazka.github.io/quickstart-images/11.png" alt="" height="100"/>
 <img src="http://angieskazka.github.io/quickstart-images/12.PNG" alt="" height="100"/>
@@ -21,48 +19,12 @@ You can alternatively install GitHub client [for Windows](https://windows.github
 * Windows/Mac/Linux
 
 ####Dependencies
-Vizabi depends on [Node+npm](http://nodejs.org/), [SASS](http://sass-lang.com/), [SCSS linter](https://github.com/brigade/scss-lint) and [Gulp](http://gulpjs.com/). ~~before it was Grunt~~  
-*Something depends on [mySysGit](http://git-scm.com/downloads)*. *SASS and SCSS linter depend on [Ruby](https://www.ruby-lang.org/) and [RubyGems](https://rubygems.org/pages/download).*  
+Vizabi depends on [node.js + npm](http://nodejs.org/) 
 
 
-**Node** is a platform for building network applications. [Install it](http://nodejs.org/) first. When done you will be able to use the included Node Package Manager (npm) to install Gulp (and other dependencies). You can verify the installation by opening command prompt (in any folder) and checking the version, like this:
+**Node** is a platform for building network applications. [Install it](https://nodejs.org/en/download/) first. When done you will be able to use the included Node Package Manager (npm) to install dependencies. You can verify the installation by opening command prompt (in any folder) and checking the version, like this:
   
 <img src="http://angieskazka.github.io/quickstart-images/21.PNG" alt=""/>
-
-**Gulp** is the task runner, which would automate the boring things like compiling SASS, building the app and updating your browser window when you save the code. It can also be installed with npm (again, globally):
-
-```sh
-npm install -g gulp
-```
-
-*Note:* You may need admin/root privilege  
-*Note:* Before we had Grunt in place of Gulp. It's gone [learn more](https://github.com/Gapminder/vizabi/wiki/Updates-on-dev-environment-Sept-28)
-
-**Ruby and Ruby Gems** are needed for using SASS (see later). Ruby is the language and Ruby Gems is the package manager for it
-
-* Install Ruby, [easy windows installer](http://rubyinstaller.org/downloads/) or [Mac, Linux and fancy Win installs](https://www.ruby-lang.org/en/installation/) 
-	* Watch out! The newest versions may be unstable. Pick Ruby 1.9.3-p545 to be on the safe side
-	* On Windows make sure you check "Add Ruby executables to the path"  
-	.<img src="http://angieskazka.github.io/quickstart-images/22.PNG" alt=""/>
-
-* Install Rubygems
-	* [Download zip file](https://rubygems.org/pages/download), unpack, run setup.rb, wait untill the command prompt window prints many lines and disappears
-	* You may need admin/root privilege
-
-**SASS** adds superpowers to CSS: variables, nesting, importing and [more](http://sass-lang.com/guide). You install SASS using Rubygems. Restart your command prompt window (since you have just installed Ruby and it needs to get visible) and run:
-
-```sh
-gem install sass
-```
-
-*Note:* This will install SASS globally and can be run from any folder  
-*Note:* You can check the success by running `sass -v`. Should get the version code.
-
-**SCSS linter**
-
-```sh
-gem install scss_lint
-```
 
 ####Setting up
 Now that you have all the dependencies in place, you can set up Vizabi.
@@ -72,24 +34,20 @@ Go to Vizabi directory, where you have cloned it earlier, and run the following 
 npm install
 ```
 
-*Note:* You may need to run ```npm install``` with *sudo*.  
+*Note:* You may need to run ```npm install```.  
 
 ####Running and Developing
-We use gulp to build Vizabi. You can run Vizabi for Development or Production: ```gulp [dev|build]```.
+We use webpack to build Vizabi. You can run Vizabi for Development ```npm start``` or Production ```npm run build:prod```.
 
 In order to run the project in development mode, go to Vizabi folder in your command prompt and type the following:
 ```sh
-gulp dev
+npm start
 ```
-or just
-```sh
-gulp
-```
-Open the example pages in your browser at [http://localhost:9000/preview/](http://localhost:9000/preview/), and you should be able to see the list of vizabi examples.
+Open the example pages in your browser at [http://localhost:8080/preview/](http://localhost:8080/preview/), and you should be able to see the list of vizabi examples.
 
 In order to build the project, type the following:
 ```sh
-gulp build
+npm run build:prod
 ```
 
 You can find the build output under ```build/```.
