@@ -37,15 +37,13 @@ npm install
 *Note:* You may need admin rights (restart command prompt as an administrator).  
 
 ####Running and Developing
-We use webpack to build Vizabi. You can run Vizabi for Development ```npm start``` or Production ```npm run build:prod```.
-
-In order to run the project in development mode, go to Vizabi folder in your command prompt and type the following:
+We use webpack to build Vizabi. In order to run the project locally in development mode, go to Vizabi folder in your command prompt and type the following:
 ```sh
 npm start
 ```
 Open the example pages in your browser at [http://localhost:8080/preview/](http://localhost:8080/preview/), and you should be able to see the list of vizabi examples.
 
-In order to build the project, type the following:
+In order to build the project for production and distribution, type the following:
 ```sh
 npm run build:prod
 ```
